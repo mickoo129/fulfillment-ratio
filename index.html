@@ -101,8 +101,10 @@
 /* 選中：白色膠囊、字用該分類文字色，色點保留分類色 */
 .mk-tab.on,.mk-tab.active,.mk-tab[aria-selected="true"],.mk-tab[aria-pressed="true"],.mk-tab[aria-current="page"]{background:#fff;color:var(--c-ink);font-weight:700}
 .mk-tab.on::before,.mk-tab.active::before,.mk-tab[aria-selected="true"]::before,.mk-tab[aria-pressed="true"]::before,.mk-tab[aria-current="page"]::before{box-shadow:none}
-/* 平板同手機（≤1023px）：分頁掣落第二行，一行過左右捲 */
-@media (max-width:1023px){.mk-header .mk-bar,.mk-header.mk-bar{flex-wrap:wrap;height:auto;min-height:0;align-content:flex-start;row-gap:8px;column-gap:10px;padding-top:10px;padding-bottom:8px}.mk-bar>.mk-title{flex:1}.mk-header .mk-bar>.mk-tabs,.mk-header.mk-bar>.mk-tabs{order:3;flex:none;width:100%;margin:0}}
+/* 觸控裝置（手機、平板）：分頁掣最少 40px 高，長者唔易撳錯 */
+@media (pointer:coarse){.mk-tab{min-height:40px;padding:8px 12px}}
+/* 平板（包括 iPad 橫向 1024px）同手機（≤1279px）：分頁掣落第二行，一行過左右捲 */
+@media (max-width:1279px){.mk-header .mk-bar,.mk-header.mk-bar{flex-wrap:wrap;height:auto;min-height:0;align-content:flex-start;row-gap:8px;column-gap:10px;padding-top:10px;padding-bottom:8px}.mk-bar>.mk-title{flex:1}.mk-header .mk-bar>.mk-tabs,.mk-header.mk-bar>.mk-tabs{order:3;flex:none;width:100%;margin:0}}
 .mk-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
 /* 分享呢個方案（同列印按鈕一樣樣式） */
 .mk-share-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--mk-brand);background:var(--mk-surface);color:var(--mk-brand-ink);font:inherit;font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap}
@@ -115,6 +117,40 @@
 .mk-print-btn>.mk-long{margin-left:-2px} /* 「列印 / 存 PDF」保留一個空格 */
 /* 手機：按鈕字縮短（「分享」「列印」） */
 @media (max-width:480px){.mk-long{display:none}.mk-print-btn,.mk-share-btn{padding:0 10px}}
+/* ---- 重點表達（2026 年 12 月）：評級標籤、一眼總結卡、表格分色 ---- */
+/* 評級標籤：只用喺「保障夠唔夠」；r0 沒有保障、r1 非常低、r2 中等、r3 相對安全、r9 未填／未確認 */
+.mk-rate{display:inline-flex;align-items:center;gap:5px;padding:2px 10px 2px 8px;border-radius:999px;font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap}
+.mk-rate::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.85}
+.mk-rate.r0{background:#D32F2F;color:#fff}
+.mk-rate.r1{background:#E65100;color:#fff}
+.mk-rate.r2{background:#F9B800;color:#3B2A00}
+.mk-rate.r3{background:#9BD3A0;color:#14532D}
+.mk-rate.r9{background:#E2E6E5;color:#4A5756}
+/* 唔係「保障夠唔夠」嘅結果（例如合資格／接近上限／唔合資格）：同一個膠囊樣式，用好壞語意色 */
+.mk-rate.ok{background:#00753E;color:#fff}
+.mk-rate.warn{background:#F9B800;color:#3B2A00}
+.mk-rate.bad{background:#D32F2F;color:#fff}
+.mk-rate.info{background:#E2E6E5;color:#4A5756}
+/* 一眼總結卡：放喺結果同列印版頂，3–4 張；第一張可以用 .hero（深青綠） */
+.mk-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px}
+.mk-kpi{position:relative;overflow:hidden;background:#fff;border:1px solid var(--mk-line);border-radius:12px;padding:10px 12px 11px 16px;break-inside:avoid}
+.mk-kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,var(--mk-brand))}
+.mk-kpi-t{font-size:12px;color:var(--mk-muted)}
+.mk-kpi-v{font-family:"Barlow","Noto Sans HK",system-ui,sans-serif;font-size:28px;font-weight:700;line-height:1.15;margin-top:2px;color:var(--mk-ink)}
+.mk-kpi-v small{font-size:14px;font-weight:600;margin-left:2px}
+.mk-kpi-s{font-size:11.5px;color:var(--mk-muted);margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.mk-kpi.hero{display:block;margin:0;background:linear-gradient(135deg,var(--mk-deep),#0B7A5B);border:0}
+.mk-kpi.hero::before{display:none}
+.mk-kpi.hero .mk-kpi-t,.mk-kpi.hero .mk-kpi-s{color:#CFE7E1}
+.mk-kpi.hero .mk-kpi-v{color:#fff}
+/* 手機：兩張一行，第一張 .hero 獨佔一行 */
+@media (max-width:480px){.mk-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mk-kpi{padding:8px 10px 9px 14px}.mk-kpi-v{font-size:22px}.mk-kpis>.mk-kpi.hero{grid-column:1/-1}}
+/* 表格分色：<tr class="mk-row mk-cat-N">，第一格左邊分類色條、成行分類淺底 */
+tr.mk-row>td{background:var(--c-soft,#fff)}
+tr.mk-row>td:first-child{box-shadow:inset 5px 0 0 var(--c,var(--mk-brand))}
+/* 準備程度進度條：<div class="mk-meter"><i style="width:40%"></i></div> */
+.mk-meter{height:7px;border-radius:99px;background:#E7ECEB;overflow:hidden;min-width:60px}
+.mk-meter>i{display:block;height:100%;border-radius:99px;background:var(--c,var(--mk-brand))}
 /* ===== MKPA 統一標準 完 ===== */
 
 /* ===== 工具樣式 ===== */
@@ -352,13 +388,13 @@ td.co-cell{box-shadow:inset 4px 0 0 var(--co)}
 <section class="panel on" id="p-overview" aria-label="總覽">
   <div class="intro">
     <div class="card">
-      <h2>分紅實現率是什麼？</h2>
+      <h2>💡 分紅實現率是什麼？</h2>
       <p class="lead" style="color:var(--mk-ink)">分紅保單的紅利不保證。保險公司每年要公布「分紅實現率」，即是<b>實際派發的非保證紅利</b>與<b>投保時建議書所示金額</b>的比例，讓客戶了解過往派發紅利的紀錄。</p>
       <div class="cos" id="coChips"></div>
       <p class="lead" style="font-size:13.5px">報告年度：<b id="repYear"></b>　｜　數據整理日期：<span id="updDate"></span></p>
     </div>
     <div class="card">
-      <h3>怎樣看這個數字</h3>
+      <h3>🔢 怎樣看這個數字</h3>
       <ul class="howto" style="margin-top:10px">
         <li><b>100%</b>　實際派發與建議書所示相同</li>
         <li><b>高於 100%</b>　派發比預期多，例如 110% 即多 10%</li>
@@ -369,7 +405,7 @@ td.co-cell{box-shadow:inset 4px 0 0 var(--co)}
   </div>
 
   <div class="card" id="types">
-    <div class="card-h"><h3>三種紅利有什麼分別</h3><p>保險業監管局把分紅實現率分為三種，計算方法不同，不宜直接比較</p></div>
+    <div class="card-h"><h3>🎁 三種紅利有什麼分別</h3><p>保險業監管局把分紅實現率分為三種，計算方法不同，不宜直接比較</p></div>
     <div class="types">
       <div class="type"><h4>週年紅利</h4><p class="aka">又稱每年紅利、現金紅利</p>
         <p>每年宣布及派發，一經派發金額便固定。可以提取，或留在保險公司累積生息（利息不保證）。</p>
@@ -392,28 +428,28 @@ td.co-cell{box-shadow:inset 4px 0 0 var(--co)}
   <div class="kpis" id="kpis"></div>
 
   <div class="card">
-    <div class="card-h"><h3>同類型產品平均</h3><p>按產品性質分為儲蓄及退休、人壽、危疾</p></div>
+    <div class="card-h"><h3>📊 同類型產品平均</h3><p>按產品性質分為儲蓄及退休、人壽、危疾</p></div>
     <div class="cats" id="catCards"></div>
   </div>
 
   <div class="card">
-    <div class="card-h"><h3>按保單年度平均</h3><p>保單生效越久，非保證紅利佔比越大，實現率一般波動越大</p></div>
+    <div class="card-h"><h3>📅 按保單年度平均</h3><p>保單生效越久，非保證紅利佔比越大，實現率一般波動越大</p></div>
     <div class="chart" id="pyChart"></div>
   </div>
 
   <div class="card">
-    <div class="card-h"><h3>按保險公司平均</h3><p>每間公司所有已公布數字的簡單平均</p></div>
+    <div class="card-h"><h3>🏢 按保險公司平均</h3><p>每間公司所有已公布數字的簡單平均</p></div>
     <div class="hbars" id="coBars"></div>
     <div class="reflab">虛線為 100%</div>
   </div>
 
   <div class="card">
-    <div class="card-h"><h3>個別計劃：較高與較低</h3><p>按計劃同一種紅利所有保單年度的平均排列（最少 3 個數字）；撳一下可查看詳情</p></div>
+    <div class="card-h"><h3>🔝 個別計劃：較高與較低</h3><p>按計劃同一種紅利所有保單年度的平均排列（最少 3 個數字）；撳一下可查看詳情</p></div>
     <div class="rank" id="rank"></div>
   </div>
 
   <div class="card">
-    <div class="card-h"><h3>保險公司 × 保單年度</h3><p>每格是該公司該保單年度所有數字的平均；括號內是數字個數</p></div>
+    <div class="card-h"><h3>🗂️ 保險公司 × 保單年度</h3><p>每格是該公司該保單年度所有數字的平均；括號內是數字個數</p></div>
     <div class="tbl-wrap"><table id="coPyTbl"></table></div>
     <div class="legend"><span><i class="sw-hi"></i>100% 或以上</span><span><i class="sw-mid"></i>80%–99%</span><span><i class="sw-lo"></i>低於 80%</span></div>
   </div>
@@ -421,7 +457,7 @@ td.co-cell{box-shadow:inset 4px 0 0 var(--co)}
 
 <!-- ===== 計劃查詢 ===== -->
 <section class="panel" id="p-plan" aria-label="計劃查詢">
-  <h2>計劃查詢</h2>
+  <h2>🔍 計劃查詢</h2>
   <p class="lead">選擇保險公司及計劃，查看每個生效年份的分紅實現率，並與同類產品平均比較。</p>
   <div class="card no-print">
     <div class="pick">
@@ -440,7 +476,7 @@ td.co-cell{box-shadow:inset 4px 0 0 var(--co)}
 
 <!-- ===== 比較 ===== -->
 <section class="panel" id="p-compare" aria-label="比較">
-  <h2>比較</h2>
+  <h2>⚖️ 比較</h2>
   <p class="lead">最多並排比較 4 項（每項是一個計劃的一種紅利），看看不同保單年度的分紅實現率。</p>
   <div class="card">
     <div class="pick">
@@ -461,7 +497,7 @@ td.co-cell{box-shadow:inset 4px 0 0 var(--co)}
 
 <!-- ===== 全部數據 ===== -->
 <section class="panel" id="p-all" aria-label="全部數據">
-  <h2>全部數據</h2>
+  <h2>📋 全部數據</h2>
   <p class="lead">所有已收錄的分紅實現率。可按保險公司、產品類型及紅利類型篩選，或輸入計劃名稱搜尋。</p>
   <div class="filters" id="allFilters"></div>
   <label class="chk no-print" style="margin-top:12px"><input type="checkbox" id="allOnly" checked> 只顯示有數字的計劃（不顯示全部是不適用、未推出或已停售的行）</label>
@@ -477,7 +513,7 @@ td.co-cell{box-shadow:inset 4px 0 0 var(--co)}
 
 <footer class="mk-footer">
   <div class="mk-wrap">
-    <h3>注意事項</h3>
+    <h3>📌 注意事項</h3>
     <p>分紅實現率只反映過往派發紀錄，不代表將來表現。每個數字是同一計劃、同一保單年度所有相關保單的平均，個別保單的情況可能不同。本工具的平均數是把已公布的數字直接平均（每個數字比重相同，沒有按保單數目或保費加權），只供參考。產品類型（儲蓄及退休、人壽、危疾）由本工具按產品性質分類，並非保險公司的官方分類。計劃名稱跟保險公司公布的寫法；部分已停售的計劃找不到中文名稱，會以英文顯示。如有出入，以保險公司公布的資料為準。</p>
     <details class="src-box" id="srcBox"><summary><h3 style="display:inline">資料來源</h3> <span id="srcN"></span></summary>
     <p>各保險公司按保險業監管局指引（GL16）在網站公布的分紅實現率：</p>
@@ -516,7 +552,7 @@ document.querySelectorAll('.mk-print-date').forEach(function(e){e.textContent=d.
 /* ===== 紅利分紅實現率 ===== */
 const MK_CAT=[{color:'#3072D4',ink:'#3072D4',soft:'#F1F5FC'},{color:'#D86F35',ink:'#B95924',soft:'#FCF5F1'},{color:'#953CB3',ink:'#953CB3',soft:'#F8F1FA'},{color:'#158E92',ink:'#138185',soft:'#EFF7F7'},{color:'#C29323',ink:'#926F1B',soft:'#FBF7F0'},{color:'#CD486B',ink:'#CB4266',soft:'#FCF2F5'},{color:'#6F7377',ink:'#6F7377',soft:'#F5F5F5'},{color:'#845C4A',ink:'#845C4A',soft:'#F6F4F2'}];
 // 產品類型 = 固定意思分類色（5 儲蓄／退休、2 人壽、3 危疾）
-const CATS={save:{name:'儲蓄及退休',n:5},life:{name:'人壽',n:2},ci:{name:'危疾',n:3}};
+const CATS={save:{name:'儲蓄及退休',n:5,e:'💰'},life:{name:'人壽',n:2,e:'👨‍👩‍👧'},ci:{name:'危疾',n:3,e:'🩺'}};
 const TGS={annual:'週年紅利',rev:'歸原紅利',term:'終期／特別紅利'};
 const CODES={NA:'不適用',NL:'未推出',CS:'已停售'};
 /* 保單年度篩選：用嚟揀「生效幾耐」嘅數字做平均同排名 */
@@ -581,7 +617,7 @@ function renderOverview(){
   $('#catCards').innerHTML=Object.entries(CATS).map(([k,c])=>{
     const S=filt({...state.f,cat:k}), p=pts(S,IX), cm=coMean(S,IX);
     const tg=Object.entries(TGS).map(([t,n])=>{const q=pts(S.filter(s=>s.tg===t),IX);return q.length?`<div><span>${n}</span><span class="num">${pct(mean(q))}<small style="color:var(--mk-muted)"> （${q.length}）</small></span></div>`:'';}).join('');
-    return `<div class="catc" style="${catVar(c.n)}"><span class="mk-chip">${c.name}</span><div><b>${p.length?pct(mean(p)):'—'}</b> <span class="sub">平均${p.length?` · 中位數 ${pct(median(p))} · ${p.length} 個數字`:'（沒有數字）'}</span></div>${cm&&cm.n>1?`<div class="sub" style="margin-top:2px">每間公司一樣重：<b class="num">${pct(cm.v)}</b>（${cm.n} 間公司）</div>`:''}<div class="tgs">${tg}</div></div>`;
+    return `<div class="catc" style="${catVar(c.n)}"><span class="mk-chip">${c.e} ${c.name}</span><div><b>${p.length?pct(mean(p)):'—'}</b> <span class="sub">平均${p.length?` · 中位數 ${pct(median(p))} · ${p.length} 個數字`:'（沒有數字）'}</span></div>${cm&&cm.n>1?`<div class="sub" style="margin-top:2px">每間公司一樣重：<b class="num">${pct(cm.v)}</b>（${cm.n} 間公司）</div>`:''}<div class="tgs">${tg}</div></div>`;
   }).join('');
 
   // 按保單年度
