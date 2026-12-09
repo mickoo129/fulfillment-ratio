@@ -136,7 +136,7 @@
 .mk-kpi-t{font-size:12px;color:var(--mk-muted)}
 .mk-kpi-v{font-family:"Barlow","Noto Sans HK",system-ui,sans-serif;font-size:28px;font-weight:700;line-height:1.15;margin-top:2px;color:var(--mk-ink)}
 .mk-kpi-v small{font-size:14px;font-weight:600;margin-left:2px}
-.mk-kpi-s{font-size:11.5px;color:var(--mk-muted);margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.mk-kpi-s{font-size:12px;color:var(--mk-muted);margin-top:4px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 /* 手機：兩張一行 */
 @media (max-width:480px){.mk-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mk-kpi{padding:8px 10px 9px 14px}.mk-kpi-v{font-size:22px}}
 /* 表格分色：<tr class="mk-row mk-cat-N">，第一格左邊分類色條、成行分類淺底 */
@@ -278,6 +278,11 @@ h3{font-size:16.5px;font-weight:700}
 select,input[type=search]{font:inherit;font-size:15px;color:var(--mk-ink);background:#fff;border:1px solid var(--mk-line);border-radius:10px;padding:8px 12px;min-height:40px;max-width:100%;box-shadow:none;outline:none}
 select{padding-right:32px;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%235B6B6A' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
 select:focus,input:focus{border-color:var(--mk-brand)}
+.ov-cta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 10px}
+.cos-wrap{margin:6px 0 4px}
+.cos-wrap>summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--mk-brand-ink);padding:6px 0;list-style-position:inside}
+.cos-wrap[open]>summary{margin-bottom:6px}
+@media print{.cos-wrap>.cos{display:flex!important}}
 .btn{font:inherit;font-size:14.5px;font-weight:700;border-radius:10px;min-height:40px;padding:0 16px;cursor:pointer;border:1px solid var(--mk-brand);background:var(--mk-brand-fill);color:#fff}
 .btn:hover{background:var(--mk-brand-ink);border-color:var(--mk-brand-ink)}
 .btn:disabled{opacity:.45;cursor:not-allowed}
@@ -479,7 +484,8 @@ td.co-cell{box-shadow:inset 4px 0 0 var(--co)}
     <div class="card">
       <h2><i class=mk-ic-bulb aria-hidden=true></i>分紅實現率是什麼？</h2>
       <p class="lead" style="color:var(--mk-ink)">分紅保單的紅利不保證。保險公司每年要公布「分紅實現率」，即是<b>實際派發的非保證紅利</b>與<b>投保時建議書所示金額</b>的比例，讓客戶了解過往派發紅利的紀錄。</p>
-      <div class="cos" id="coChips"></div>
+      <div class="ov-cta no-print"><button type="button" class="btn" data-go="plan">查一個計劃的實現率 →</button><button type="button" class="btn ghost" data-go="compare">並排比較幾個計劃</button></div>
+      <details class="cos-wrap" id="coWrap"><summary id="coSum">現時收錄的保險公司</summary><div class="cos" id="coChips"></div></details>
       <p class="lead" style="font-size:13.5px">報告年度：<b id="repYear"></b>　｜　數據整理日期：<span id="updDate"></span></p>
     </div>
     <div class="card">
@@ -533,7 +539,7 @@ td.co-cell{box-shadow:inset 4px 0 0 var(--co)}
   </div>
 
   <div class="card">
-    <div class="card-h"><h3><i class=mk-ic-sort-descending aria-hidden=true></i>個別計劃：較高與較低</h3><p>按計劃同一種紅利所有保單年度的平均排列（最少 3 個數字）；撳一下可查看詳情</p></div>
+    <div class="card-h"><h3><i class=mk-ic-sort-descending aria-hidden=true></i>個別計劃：較高與較低</h3><p>按計劃同一種紅利所有保單年度的平均排列（最少 3 個數字）；按一下可查看詳情</p></div>
     <div class="rank" id="rank"></div>
   </div>
 
@@ -591,7 +597,7 @@ td.co-cell{box-shadow:inset 4px 0 0 var(--co)}
   <div class="filters" id="allFilters"></div>
   <label class="chk no-print" style="margin-top:12px"><input type="checkbox" id="allOnly" checked> 只顯示有數字的計劃（不顯示全部是不適用、未推出或已停售的行）</label>
   <div class="card" style="padding:12px">
-    <div class="card-h" style="margin:0 4px 10px"><p id="allCount"></p><p>撳表頭「平均」可排序</p></div>
+    <div class="card-h" style="margin:0 4px 10px"><p id="allCount"></p><p>按表頭「平均」可排序</p></div>
     <div class="tbl-wrap"><table id="allTbl"></table></div>
     <div class="legend"><span><i class="sw-hi"></i>100% 或以上</span><span><i class="sw-mid"></i>80%–99%</span><span><i class="sw-lo"></i>低於 80%</span><span>不適用：該年沒有相關保單或沒有派發；未推出：當年計劃未推出；已停售：當年已不接受投保</span></div>
   </div>
@@ -895,6 +901,7 @@ function renderAll(){
 }
 
 /* ---------- 分頁、分享 ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){setTab(b.dataset.go);scrollTo({top:0,behavior:'smooth'});}});
 function setTab(t,push=true){
   state.tab=t;document.body.dataset.tab=t;
   document.querySelectorAll('.mk-tab').forEach(b=>b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
@@ -937,9 +944,11 @@ fetch('data.json').then(r=>r.json()).then(d=>{
   D=d;D.companies.forEach(c=>CO[c.id]=c);
   $('#repYear').textContent=D.rep;
   const u=D.updated.split('-');$('#updDate').textContent=`${u[0]} 年 ${+u[1]} 月 ${+u[2]} 日`;
-  $('#coChips').innerHTML=`<span style="font-size:13px;color:var(--mk-muted);align-self:center">現時收錄 ${D.companies.length} 間：</span>`+D.companies.map(c=>`<span class="co-chip" style="--co:${c.color};color:${c.ink||c.color}">${esc(c.name)}</span>`).join('');
+  $('#coSum').textContent=`現時收錄 ${D.companies.length} 間保險公司（按此查看）`;
+  if(innerWidth>=768)$('#coWrap').open=true;
+  $('#coChips').innerHTML=D.companies.map(c=>`<span class="co-chip" style="--co:${c.color};color:${c.ink||c.color}">${esc(c.name)}</span>`).join('');
   if(D.missing&&D.missing.length)$('#coChips').insertAdjacentHTML('afterend',`<p class="lead" style="font-size:12.5px;margin-top:6px">暫未收錄：${D.missing.map(m=>esc(m.name)+(m.why?'（'+esc(m.why)+'）':'')).join('、')}。未收錄不代表表現較好或較差。</p>`);
-  $('#srcN').textContent=`（${D.companies.length} 間公司，撳開查看）`;
+  $('#srcN').textContent=`（${D.companies.length} 間公司，按此查看）`;
   addEventListener('beforeprint',()=>{$('#srcBox').open=true;});
   $('#srcList').innerHTML=D.companies.map(c=>`<li>${esc(c.name)}（${esc(c.full)}）：<a href="${esc(c.source)}" target="_blank" rel="noopener">${D.rep} 報告年度分紅實現率</a>${c.note?'　'+esc(c.note):''}</li>`).join('');
   const t=readHash();
