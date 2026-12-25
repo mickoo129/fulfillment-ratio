@@ -288,6 +288,7 @@ h3{font-size:16.5px;font-weight:700}
 .intro .card{margin-top:0}
 .cos{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .fact .nw{white-space:nowrap}
+.fact .hilo{display:flex;flex-wrap:wrap;column-gap:12px}
 .plan-act{margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .plan-act small{color:var(--mk-muted);font-size:12.5px}
 .src-print-note{display:none}
@@ -886,7 +887,7 @@ function renderPlan(){
   if(!plan){out.innerHTML='<div class="empty" style="margin-top:16px">請選擇計劃。</div>';return;}
   const c=CATS[plan.cat], co=CO[p.co], iy=p.iy===''?null:+p.iy, P=pts(plan.list);
   const TG=[...new Set(plan.list.map(s=>s.tg))];
-  const facts=P.length?`<div class="facts">${TG.map(t=>{const q=pts(plan.list.filter(s=>s.tg===t));if(!q.length)return `<div class="fact"><span>${TGS[t]}</span><b>—</b> <small>未有數字</small></div>`;const ca=pts(D.series.filter(s=>s.cat===plan.cat&&s.tg===t));return `<div class="fact"><span>${TGS[t]}平均</span><b>${pct(mean(q))}</b> <small>${q.length} 個數字</small><small style="display:block"><span class="nw">最高 ${pct(Math.max(...q))}</span>　<span class="nw">最低 ${pct(Math.min(...q))}</span></small><small style="display:block" class="nw">同類平均 ${pct(mean(ca))}</small></div>`;}).join('')}<div class="fact"><span>達 100% 或以上</span><b>${P.filter(x=>x>=100).length} / ${P.length}</b> <small>所有紅利</small></div></div><p class="lead" style="font-size:12.5px;margin-top:6px">不同種類紅利的計算方法不同，所以分開計平均。</p>`:'';
+  const facts=P.length?`<div class="facts">${TG.map(t=>{const q=pts(plan.list.filter(s=>s.tg===t));if(!q.length)return `<div class="fact"><span>${TGS[t]}</span><b>—</b> <small>未有數字</small></div>`;const ca=pts(D.series.filter(s=>s.cat===plan.cat&&s.tg===t));return `<div class="fact"><span>${TGS[t]}平均</span><b>${pct(mean(q))}</b> <small>${q.length} 個數字</small><small class="hilo"><span class="nw">最高 ${pct(Math.max(...q))}</span><span class="nw">最低 ${pct(Math.min(...q))}</span></small><small style="display:block" class="nw">同類平均 ${pct(mean(ca))}</small></div>`;}).join('')}<div class="fact"><span>達 100% 或以上</span><b>${P.filter(x=>x>=100).length} / ${P.length}</b> <small>所有紅利</small></div></div><p class="lead" style="font-size:12.5px;margin-top:6px">不同種類紅利的計算方法不同，所以分開計平均。</p>`:'';
   let iyBox='';
   if(iy!=null){const lb=pyLabel(iy);iyBox=`<div class="iy-res"><div style="margin-bottom:4px"><b>${lb.iy}的保單</b>（${D.rep} 報告年度屬${lb.py}）</div>${plan.list.map(s=>{const avg=catAvgByPy(s.cat,s.tg)[iy];return `<div class="row"><span>${esc(s.type)}${s.cur!=='全部'?' · '+esc(s.cur):''}</span><span><b class="num">${cellTxt(s.v[iy])}</b>${avg?` <small style="color:var(--mk-muted)">同類平均 ${pct(avg.v)}</small>`:''}</span></div>`;}).join('')}</div>`;}
   const tgv=(p.tgv&&(p.tgv==='all'||TG.includes(p.tgv)))?p.tgv:(TG.length>1&&innerWidth<640?TG[0]:'all');
